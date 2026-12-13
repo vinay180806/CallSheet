@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call Sheet</title>
+  <meta name="description" content="A tiny call sheet for a film shoot day." />
+  <meta name="theme-color" content="#111418" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="#edit">🎬 Call Sheet</a>
+    <nav class="tabs" aria-label="Views">
+      <a href="#edit" data-view-link="edit">Edit</a>
+      <a href="#sheet" data-view-link="sheet">Call sheet</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Editor -->
+    <section id="view-edit" class="view" hidden>
+      <form id="day-form" class="card" autocomplete="off" onsubmit="return false">
+        <h2>Shoot day</h2>
+        <label class="field wide">
+          <span>Production</span>
+          <input name="production" placeholder="e.g. The Last Ferry" />
+        </label>
+        <div class="grid3">
+          <label class="field">
+            <span>Date</span>
+            <input name="date" type="date" required />
+          </label>
+          <label class="field">
+            <span>General call</span>
+            <input name="generalCall" type="time" required />
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input name="location" placeholder="e.g. Pier 4, Harbour Rd" required />
+          </label>
+        </div>
+        <label class="field wide">
+          <span>Notes <small>(optional: parking, weather, safety)</small></span>
+          <textarea name="notes" rows="2" placeholder="e.g. Park on Dock St. Rain likely after 3pm."></textarea>
+        </label>
+      </form>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Scenes</h2>
+          <button type="button" class="btn" data-action="add-scene">+ Add scene</button>
+        </div>
+        <div class="row-head scene-cols" aria-hidden="true">
+          <span>Sc #</span><span>Description</span><span>Time</span><span></span>
+        </div>
+        <ol id="scene-list" class="rows"></ol>
+        <p class="empty" id="scene-empty">No scenes yet.</p>
+
+        <details class="paste" id="paste-box">
+          <summary>✨ Paste a scene list</summary>
+          <p class="hint">One scene per line. Scene number, description and time are picked out for you, e.g.
+            <code>Sc 4 - INT. KITCHEN - Maya finds the letter - 9:30am</code></p>
+          <textarea id="paste-text" rows="5" placeholder="1. EXT. PIER - Dawn arrival - 7:30&#10;2 | INT. FERRY CABIN - The argument | 10am&#10;Scene 5A: Deck, storm rolls in 2:15pm"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn primary" data-action="paste-append">Add to scenes</button>
+            <button type="button" class="btn" data-action="paste-replace">Replace scenes</button>
+            <span class="status" id="paste-status" role="status"></span>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Cast</h2>
+          <button type="button" class="btn" data-action="add-cast">+ Add cast</button>
+        </div>
+        <div class="row-head cast-cols" aria-hidden="true">
+          <span>Name</span><span>Character</span><span>Call</span><span></span>
+        </div>
+        <ol id="cast-list" class="rows"></ol>
+        <p class="empty" id="cast-empty">No cast yet. Leave a call time blank to use the general call.</p>
+      </section>
+
+      <div class="btn-row footer-actions">
+        <a class="btn primary big" href="#sheet">View call sheet →</a>
+        <button type="button" class="btn" data-action="sample">Load example</button>
+        <button type="button" class="btn danger" data-action="clear">Clear all</button>
+        <span class="status" id="save-status" role="status"></span>
+      </div>
+    </section>
+
+    <!-- Read-only call sheet -->
+    <section id="view-sheet" class="view" hidden>
+      <div class="shared-banner no-print" id="shared-banner" hidden>
+        You're viewing a shared call sheet.
+        <button type="button" class="btn small" data-action="import-shared">Copy to my editor</button>
+      </div>
+      <div class="btn-row sheet-actions no-print">
+        <button type="button" class="btn primary" data-action="share">Share link</button>
+        <button type="button" class="btn" data-action="print">Print / PDF</button>
+        <span class="status" id="share-status" role="status"></span>
+      </div>
+      <article id="sheet" class="sheet"></article>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
